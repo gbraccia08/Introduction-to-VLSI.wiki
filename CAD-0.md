@@ -40,3 +40,9 @@ Con las dos siguientes lineas se construyen los archivos del software en el make
 `sudo make`
 
 `sudo make install`
+
+En este momento es posible escribir "magic" en consola y se abrira inmediatamente el programa. Sin embargo hace falte añadirle las librerias de skywater, para ello, en la consola se situa nuevamnete dentro de la carpeta VLSI y se crea un nuevo directorio con el nombre "cad". 
+Se recomienda ejecutar el comando `pwd` y guardar la direccion de esta carpeta ya que sera util para los siguientes apsos. 
+Nuevamente situadios en VLSI se ejecutran los siguiente comandos
+
+
