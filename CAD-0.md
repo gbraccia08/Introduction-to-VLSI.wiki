@@ -25,3 +25,18 @@ Para su instalacion en el sistema operativo linux se hace uso de los siguiente c
 Posteriormente se isntalan las dependencias con el siguiente comando
 
 `sudo apt-get install m4 tcsh csh libxpm-dev libx11-dev tcl-dev tk-dev libcairo2-dev mesa-common-dev libglu1-mesa-dev libncurses-dev gcc -y`
+
+### Magic
+Dentro de la carpeta creada (VLSI) se ejecutan los siguientes comandos para la instalación de magic
+Primero se descarga el repositorio
+`git clone https://github.com/RTimothyEdwards/magic.git`
+Dentro del directorio de magic se ejecutan la siguientes lineas. Primero se revisan las dependencias y se configura el proceso de construccion e instalación
+
+`cd magic`
+
+`./configure`
+
+Con las dos siguientes lineas se construyen los archivos del software en el makefile y despues se copia el programa(binarios),las librerias y los documentos en el sistema
+`sudo make`
+
+`sudo make install`
