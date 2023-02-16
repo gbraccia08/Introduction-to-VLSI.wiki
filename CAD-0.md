@@ -1,8 +1,27 @@
-## Documentación del proceso de intalación de las herramientas 
-Para el desarrollo del curso se utilizará la herramienta Skywater130. Se trata de una herramienta open source que proporciona un kit de diseño  que permite la creación de sistemas VLSI. Ya que se trata de un PDK de código abierto solo permite hacer chips de prueba y verificación del diseño inicial, más no se garantiza que los diesños puedan ser usados para manufacturación. Skywater130 es una colaboración entre Google y SkyWater Technology Foundry
-Entre las herramientas proporcionadas por el kit de diseño se incluyen los siguientes programas:
+## Documentación del proceso de intalación de las herramientas
+Para el desarrollo practico del curso se utilizarán diferentes herramientas, todas de codigo libre, que permitiran hacer el diseño y simulacion de sistemas VLSI.
+Entre las herramientas a utilizar e instalar se encuentran los siguientes programas:
 
 * xcshem: para el diseño de esquemáticos
 * ngspice: para la simualción de los esquemáticos
 * klayout: para el diseño de la mask layout
 * magic: chekeo del esquematico 
+
+### Skywater130 
+Skywater130 es una herramienta open source que proporciona un kit de diseño  que permite la creación de sistemas VLSI. Ya que se trata de un PDK de código abierto solo permite hacer chips de prueba y verificación del diseño inicial, más no se garantiza que los diesños puedan ser usados para manufacturación. Skywater130 es una colaboración entre Google y SkyWater Technology Foundry para 
+
+Para su instalacion en el sistema operativo linux se hace uso de los siguiente comandos. Para garantizar una mejor organizacion a la hora de instalar los archivosa se debe crear una carpeta, en mi caso la nombre VLSI, donde se descargaran todos los archivos.
+`git clone https://github.com/google/skywater-pdk`
+
+`cd skywater-pdk`
+
+`git submodule init libraries/*/latest`
+`git submodule update`
+
+`make -j$(nproc)`
+
+`make timing -j$(nproc)`
+
+Posteriormente se isntalan las dependencias con el siguiente comando
+
+`sudo apt-get install m4 tcsh csh libxpm-dev libx11-dev tcl-dev tk-dev libcairo2-dev mesa-common-dev libglu1-mesa-dev libncurses-dev gcc -y`
