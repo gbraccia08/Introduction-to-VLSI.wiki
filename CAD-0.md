@@ -46,3 +46,73 @@ Se recomienda ejecutar el comando `pwd` y guardar la direccion de esta carpeta y
 Nuevamente situadios en VLSI se ejecutran los siguiente comandos
 
 
+### Xschem
+Dentro de la carpeta VLSI se ejecutan las siguientes lineas
+
+`wget http://repo.hu/projects/xschem/releases/xschem-3.0.0.tar.gz`
+
+`sudo apt install libx11-xcb-dev flex bison -y`
+
+`tar -xvzf xschem-3.0.0.tar.gz`
+
+`cd xschem-3.0.0`
+
+`./configure`
+
+`make`
+
+`sudo make install`
+
+Sin mebargo una vez mas hace falta añadirle las librerias de skywater. Para ello primero se debe ubicar el archivo "xschemre" que por defecto esta en el siguiente path
+/usr/local/share/pdk/sky130A/libs.tech/xschem
+
+Despues copiamos este arxchivo en el archivo oculto .xschem
+
+En este punto al ejecutar `xschem` ya se puede abrir.
+
+### Ngspice
+In the command box, go to “X” directory and set the following commands:
+# Create a folder named ngspice
+
+`mkdir ngspice`
+
+`cd ngspice`
+
+Despues se instalan las dependencias 
+
+`sudo apt-get install libxaw7-dev libreadline-dev -y`
+
+Se descarga el archivo tar y se extraen los archivos 
+
+`wget https://sourceforge.net/projects/ngspice/files/ng-spice-rework/36/ngspice-36.tar.gz`
+
+`tar -zxvf ngspice-36.tar.gz`
+
+Ahora se va a la carpeta descragada
+
+`cd ngspice-36`
+
+Type in the command box the next three lines
+
+`./configure --with-x --enable-xspice --enable-cider --with-readline=yes --enable-openmp --disable-debug CFLAGS="-m64 -O2" LDFLAGS="-m64 -s"`
+
+`make -j8`
+
+`sudo make install`
+
+
+
+### Netgen
+En la consola se debe ir a la carepta "VLSI" y ejecutar los siguientes comandos:
+
+`git clone https://github.com/RTimothyEdwards/netgen`
+
+`cd netgen/`
+
+`./configure`
+
+`sudo make`
+
+`sudo make install`
+
+Finalemnte se escribe en consola "netgen" y se comprueba que el programa abre y qued bien instalado. 
