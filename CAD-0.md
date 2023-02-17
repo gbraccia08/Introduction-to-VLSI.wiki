@@ -151,7 +151,7 @@ Después se instalan las dependencias
 
 `sudo apt-get install libxaw7-dev libreadline-dev -y`
 
-Se descarga el archivo tar y se extraen los archivos 
+Se descarga el archivo tar y se extraen los archivos (en la guía original se propone descargar el ngspice-36, sin embargo esto produce un error ya que esta versión no existe más. En esta documentación se corrige el enlace y se descarga la versión 39)
 
 `wget https://sourceforge.net/projects/ngspice/files/ng-spice-rework/39/ngspice-39.tar.gz`
 
