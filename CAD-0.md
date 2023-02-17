@@ -70,7 +70,7 @@ Nuevamente situados en la carpeta VLSI se ejecutan los siguiente comandos
 
 `sudo ./configure --enable-sky130-pdk=/home/user/X/skywater-pdk/libraries`
 
---donde sky130-pdk=/home/user/X/skywater-pdk/libraries corresponde a la ubicación de la carpeta cad que se habia creado. 
+--donde sky130-pdk=/home/user/X/skywater-pdk/libraries corresponde a la ubicación de la carpeta cad (home/oem/Desktop/VLSI/cad). 
 
 `sudo make -j$(nproc)`
 
@@ -80,7 +80,18 @@ Posteriormente se deben configurar los parámetros para poder crear dispositivos
 De esta manera se pueden generar rápidamente layouts de nmos, pmos, ndiff resistor, via1, via2, mcon, p diff resistor, poly resistor y algún metal, entre otros, con las opciones "Dispositivos 1" y "Dispositivos 2" que se van a agregar a magic
 Para ello primero se debe ubicar el archivo sky130A.magicrc que está en la siguiente ubicación
 `magic -rcfile /usr/local/share/pdk/sky130A/libs.tech/magic/sky130A.magicrc`
-Ahora se debe crear una nueva carpeta llamada "mag" en la misma ubicación de VSLI y copiar el archivo sky130A.magicrc allí. Después se debe renombrar el archivo como “magicrc”.
+Ahora se debe crear una nueva carpeta llamada "mag" en la misma ubicación de VSLI y copiar el archivo sky130A.magicrc allí. 
+
+`cd Desktop`
+
+`mkdir mag`
+ 
+`cp /usr/local/share/pdk/sky130A/libs.tech/magic/sky130A.magicrc /home/oem/Desktop/mag/sky130A.magicrc`
+
+Después se debe renombrar el archivo como “magicrc”.
+
+`mv magicrc.magicrc magicrc`
+
 Una vez completado esto se ejecutan los siguientes comandos
 
 `cd ~/`
@@ -138,13 +149,13 @@ Después se instalan las dependencias
 
 Se descarga el archivo tar y se extraen los archivos 
 
-`wget https://sourceforge.net/projects/ngspice/files/ng-spice-rework/36/ngspice-36.tar.gz`
+`wget https://sourceforge.net/projects/ngspice/files/ng-spice-rework/39/ngspice-39.tar.gz`
 
-`tar -zxvf ngspice-36.tar.gz`
+`tar -zxvf ngspice-39.tar.gz`
 
 Ahora se va a la carpeta descargada
 
-`cd ngspice-36`
+`cd ngspice-39`
 
 Y se ejecutan estan 3 lineas
 
