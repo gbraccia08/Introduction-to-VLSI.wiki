@@ -109,7 +109,10 @@ Esto abrirá un archivo bash. Se debe ir hasta la ultima linea de código y deba
 La ubicacion de este comando es la ubicacion donde se haya creado el directorio mag.
 Ahora con el comando `source .bashrc` se guarda el archivo recién editado.
 
-Y listo! Ahora es posible mediante el comando `magic_design` abrir magic con las librerías incluidas.
+Y listo! Ahora es posible mediante el comando `magic_design` abrir magic con las librerías incluidas (device 1 y 2)
+
+![Captura de pantalla de 2023-02-17 13-56-59](https://user-images.githubusercontent.com/53229114/219760925-7e2aac96-3f61-4f85-9014-e665f9051fac.png)
+
 
 ### Xschem
 Dentro de la carpeta VLSI se ejecutan las siguientes líneas
@@ -134,6 +137,8 @@ Sin mebargo una vez mas hace falta añadirle las librerias de skywater. Para ell
 Después copiamos este archivo en el archivo oculto .xschem
 
 En este punto al ejecutar `xschem` ya se puede abrir como se muestra a continuación 
+
+![Captura de pantalla de 2023-02-17 14-19-36](https://user-images.githubusercontent.com/53229114/219767011-a9a33b33-097f-44be-b8ed-7fbf4ee150d2.png)
 
 ### Ngspice
 Ngspice es un simulador de código abierto para circuitos eléctricos y electrónicos. Los circuitos que permite simular pueden estar compuestos de JFET, transistores bipolares y MOS, elementos pasivos como R, L o C, diodos, líneas de transmisión y otros dispositivos, todos ellos interconectados en una lista de red. Además permite simular circuitos digitales, con compuertas simples a circuitos complejos.
@@ -169,7 +174,16 @@ Y se ejecutan estan 3 lineas
 
 `sudo make install`
 
-Ahora al escribir "ngspice" es posible abrir el programa como se muestra a continuación
+Para verificar que quedo correctamente instalada la herramienta se debe escribir "ngspice" dentro de la carpeta VLSI y asi se debe ver
+
+![spice](https://user-images.githubusercontent.com/53229114/219784865-d2269ac3-24f2-4d13-888f-858e7850e3f1.png)
+
+Por ultimo, para ver el sgspice funcionando con algunos ejemplos se puede ir a la siguiente ubicación
+`/X/ngspice/ngspice-36/examples/soi/`
+y alli ejectura la siguiente linea
+“ngspice inv_dc.sp”
+Se verán algunos ejemplos 
+![example](https://user-images.githubusercontent.com/53229114/219785601-98c36200-6422-4fc9-8603-038a284420a7.png)
 
 ### Netgen
 En la consola se debe ir a la carpeta "VLSI" y ejecutar los siguientes comandos:
@@ -184,7 +198,9 @@ En la consola se debe ir a la carpeta "VLSI" y ejecutar los siguientes comandos:
 
 `sudo make install`
 
-Finalmente se escribe en consola "netgen" y se comprueba que el programa abre y qued bien instalado. 
+Finalmente se escribe en consola "netgen" y se comprueba que el programa abre y quedó bien instalado. 
+
+![netgen](https://user-images.githubusercontent.com/53229114/219767255-9879a208-d111-41ac-9a6e-d9e4cf296187.png)
 
 ## Bibliografía 
 [1] https://github.com/google/skywater-pdk
