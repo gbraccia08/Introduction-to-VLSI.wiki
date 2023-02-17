@@ -173,5 +173,7 @@ Finalmente se escribe en consola "netgen" y se comprueba que el programa abre y 
 
 ## Bibliografía 
 [1] https://github.com/google/skywater-pdk
+
 [2] https://www.linuxlinks.com/magic/
+
 [3] https://ngspice.sourceforge.io
