@@ -1,11 +1,6 @@
 ## Documentación del proceso de instalación de las herramientas
 Para el desarrollo practico del curso se utilizarán diferentes herramientas, todas de código libre, que permitirán hacer el diseño y simulación de sistemas VLSI.
-Entre las herramientas a utilizar e instalar se encuentran los siguientes programas:
-
-* Xcshem: para el diseño de esquemáticos
-* Ngspice: para la simulación de los esquemáticos
-* Klayout: para el diseño de la mask layout
-* Magic: chequeo del esquemático 
+A continuación se describe cada herramienta, sus utilidades y funciones y se explica el proceso de instalacion de cada una. 
 
 ### Skywater130 
 Skywater130 es una herramienta open source que proporciona un kit de diseño  que permite la creación de sistemas VLSI. Ya que se trata de un PDK de código abierto solo permite hacer chips de prueba y verificación del diseño inicial, más no se garantiza que los diesños puedan ser usados para manufacturación.[1]
