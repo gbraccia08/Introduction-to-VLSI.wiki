@@ -8,7 +8,7 @@ Entre las herramientas a utilizar e instalar se encuentran los siguientes progra
 * Magic: chequeo del esquemático 
 
 ### Skywater130 
-Skywater130 es una herramienta open source que proporciona un kit de diseño  que permite la creación de sistemas VLSI. Ya que se trata de un PDK de código abierto solo permite hacer chips de prueba y verificación del diseño inicial, más no se garantiza que los diesños puedan ser usados para manufacturación. 
+Skywater130 es una herramienta open source que proporciona un kit de diseño  que permite la creación de sistemas VLSI. Ya que se trata de un PDK de código abierto solo permite hacer chips de prueba y verificación del diseño inicial, más no se garantiza que los diesños puedan ser usados para manufacturación.[1]
 
 Para su instalación en el sistema operativo linux se hace uso de los siguiente comandos. Para garantizar una mejor organizacion a la hora de instalar los archivos se debe crear una carpeta, en mi caso la nombre VLSI, donde se descargaran todos los archivos.
 
@@ -28,7 +28,7 @@ Posteriormente se instalan las dependencias con el siguiente comando
 `sudo apt-get install m4 tcsh csh libxpm-dev libx11-dev tcl-dev tk-dev libcairo2-dev mesa-common-dev libglu1-mesa-dev libncurses-dev gcc -y`
 
 ### Magic
-Magic es una herramienta de código abierto, interactiva y de integración a muy gran escala (VLSI), escrita en los años 80 en Berkeley por John Ousterhout, creador del popular lenguaje de interpretación de scripts Tcl [1]. Este programa contiene reglas de diseño geométrico, transistores, conectividad y enrutamiento y se destaca por su facilidad de uso para el diseño y simulación de sistemas VLSI.
+Magic es una herramienta de código abierto, interactiva y de integración a muy gran escala (VLSI), escrita en los años 80 en Berkeley por John Ousterhout, creador del popular lenguaje de interpretación de scripts Tcl [2]. Este programa contiene reglas de diseño geométrico, transistores, conectividad y enrutamiento y se destaca por su facilidad de uso para el diseño y simulación de sistemas VLSI.
 
 Magic utiliza dos ventanas: una para el texto y otra para mostrar los diseños.
 Entre sus funcionalidades se encuentran:
@@ -38,7 +38,7 @@ Entre sus funcionalidades se encuentran:
 * Comprobación de las reglas de diseño en tiempo real para mantener una imagen actualizada de las infracciones.
 * Arado: permite el estiramiento y la compactación interactivos.
 * Herramientas de enrutamiento.
-* Gestor de celdas.[1]
+* Gestor de celdas.[2]
 
 
 Para su instalación se deben seguir los siguientes pasos.
@@ -166,4 +166,8 @@ En la consola se debe ir a la carpeta "VLSI" y ejecutar los siguientes comandos:
 
 `sudo make install`
 
-Finalemnte se escribe en consola "netgen" y se comprueba que el programa abre y qued bien instalado. 
+Finalmente se escribe en consola "netgen" y se comprueba que el programa abre y qued bien instalado. 
+
+## Bibliografía 
+[1] https://github.com/google/skywater-pdk
+[2] https://www.linuxlinks.com/magic/
