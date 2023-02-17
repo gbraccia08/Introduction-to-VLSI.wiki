@@ -1,16 +1,16 @@
-## Documentación del proceso de intalación de las herramientas
-Para el desarrollo practico del curso se utilizarán diferentes herramientas, todas de codigo libre, que permitiran hacer el diseño y simulacion de sistemas VLSI.
+## Documentación del proceso de instalación de las herramientas
+Para el desarrollo practico del curso se utilizarán diferentes herramientas, todas de código libre, que permitirán hacer el diseño y simulación de sistemas VLSI.
 Entre las herramientas a utilizar e instalar se encuentran los siguientes programas:
 
-* xcshem: para el diseño de esquemáticos
-* ngspice: para la simualción de los esquemáticos
-* klayout: para el diseño de la mask layout
-* magic: chekeo del esquematico 
+* Xcshem: para el diseño de esquemáticos
+* Ngspice: para la simulación de los esquemáticos
+* Klayout: para el diseño de la mask layout
+* Magic: chequeo del esquemático 
 
 ### Skywater130 
-Skywater130 es una herramienta open source que proporciona un kit de diseño  que permite la creación de sistemas VLSI. Ya que se trata de un PDK de código abierto solo permite hacer chips de prueba y verificación del diseño inicial, más no se garantiza que los diesños puedan ser usados para manufacturación. Skywater130 es una colaboración entre Google y SkyWater Technology Foundry para 
+Skywater130 es una herramienta open source que proporciona un kit de diseño  que permite la creación de sistemas VLSI. Ya que se trata de un PDK de código abierto solo permite hacer chips de prueba y verificación del diseño inicial, más no se garantiza que los diesños puedan ser usados para manufacturación. 
 
-Para su instalacion en el sistema operativo linux se hace uso de los siguiente comandos. Para garantizar una mejor organizacion a la hora de instalar los archivosa se debe crear una carpeta, en mi caso la nombre VLSI, donde se descargaran todos los archivos.
+Para su instalación en el sistema operativo linux se hace uso de los siguiente comandos. Para garantizar una mejor organizacion a la hora de instalar los archivos se debe crear una carpeta, en mi caso la nombre VLSI, donde se descargaran todos los archivos.
 
 `git clone https://github.com/google/skywater-pdk`
 
@@ -23,12 +23,13 @@ Para su instalacion en el sistema operativo linux se hace uso de los siguiente c
 
 `make timing -j$(nproc)`
 
-Posteriormente se isntalan las dependencias con el siguiente comando
+Posteriormente se instalan las dependencias con el siguiente comando
 
 `sudo apt-get install m4 tcsh csh libxpm-dev libx11-dev tcl-dev tk-dev libcairo2-dev mesa-common-dev libglu1-mesa-dev libncurses-dev gcc -y`
 
 ### Magic
-Magic es una herramienta de código abierto, interactiva y de integración a muy gran escala (VLSI), escrita en los años 80 en Berkeley por John Ousterhout, creador del popular lenguaje de interpretación de scripts Tcl[1]. Este programa contiene reglas de diseño geométrico, transistores, conectividad y enrutamiento y se destaca por su facilidad de uso para el diseño y simulacion de sistemas VLSI.
+Magic es una herramienta de código abierto, interactiva y de integración a muy gran escala (VLSI), escrita en los años 80 en Berkeley por John Ousterhout, creador del popular lenguaje de interpretación de scripts Tcl [1]. Este programa contiene reglas de diseño geométrico, transistores, conectividad y enrutamiento y se destaca por su facilidad de uso para el diseño y simulación de sistemas VLSI.
+
 Magic utiliza dos ventanas: una para el texto y otra para mostrar los diseños.
 Entre sus funcionalidades se encuentran:
 
@@ -46,20 +47,21 @@ Primero se descarga el repositorio
 
 `git clone https://github.com/RTimothyEdwards/magic.git`
 
-Dentro del directorio de magic se ejecutan la siguientes lineas. Primero se revisan las dependencias y se configura el proceso de construcción e instalación del programa
+Dentro del directorio de magic se ejecutan la siguientes líneas. Primero se revisan las dependencias y se configura el proceso de construcción e instalación del programa
 
 `cd magic`
 
 `./configure`
 
-Despues se construyen los archivos del software en el makefile y se copia el programa, las librerías y los documentos en nuestro sistema
+Después se construyen los archivos del software en el makefile y se copia el programa, las librerías y los documentos en nuestro sistema
 
 `sudo make`
 
 `sudo make install`
 
 En este momento es posible escribir "magic" en consola y se abrirá inmediatamente el programa. Sin embargo hace falta añadirle las librerías de skywater130 instaladas en el paso anterior. Para ello, en la consola se sitúa nuevamente dentro de la carpeta VLSI y se crea un nuevo directorio con el nombre "cad". 
-Se recomienda ejecutar el comando `pwd` y guardar la dirección de esta carpeta ya que será útil para los siguientes pasos. 
+Se recomienda ejecutar el comando `pwd` y guardar la dirección de esta carpeta ya que será útil para los siguientes pasos. (en mi caso la ubicacion es /home/oem/Desktop/VLSI/cad)
+
 Nuevamente situados en la carpeta VLSI se ejecutan los siguiente comandos
 
 `git clone https://github.com/RTimothyEdwards/open_pdks`
@@ -68,24 +70,24 @@ Nuevamente situados en la carpeta VLSI se ejecutan los siguiente comandos
 
 `sudo ./configure --enable-sky130-pdk=/home/user/X/skywater-pdk/libraries`
 
---with-sky130-local-path=/home/user/X/cad
+--donde sky130-pdk=/home/user/X/skywater-pdk/libraries corresponde a la ubicación de la carpeta cad que se habia creado. 
 
 `sudo make -j$(nproc)`
 
 `sudo make install`
 
-Posteriormente se deben configurar los parametros para poder crear dispositivos de diseños en magic de la tecnología skywater130.
+Posteriormente se deben configurar los parámetros para poder crear dispositivos de diseños en magic de la tecnología skywater130.
 De esta manera se pueden generar rápidamente layouts de nmos, pmos, ndiff resistor, via1, via2, mcon, p diff resistor, poly resistor y algún metal, entre otros, con las opciones "Dispositivos 1" y "Dispositivos 2" que se van a agregar a magic
-Para ello primero se debe ubicar el archivo sky130A.magicrc que está en la siguiente 
-ubicacion
+Para ello primero se debe ubicar el archivo sky130A.magicrc que está en la siguiente ubicación
 `magic -rcfile /usr/local/share/pdk/sky130A/libs.tech/magic/sky130A.magicrc`
-Ahora se debe crear una nueva carpeta llamada "mag" en la misma ubicacion de VSLI y copiar el archivo sky130A.magicrc alli. Despues se debe renombrar el archivo como “magicrc”.
+Ahora se debe crear una nueva carpeta llamada "mag" en la misma ubicación de VSLI y copiar el archivo sky130A.magicrc allí. Después se debe renombrar el archivo como “magicrc”.
 Una vez completado esto se ejecutan los siguientes comandos
-cd ~/
+
+`cd ~/`
 
 `gedit .bashrc`
 
-Esto abrira un archivo bash. Se debe ir hasta la ultima linea de codigo y debajo de esta escribir 
+Esto abrirá un archivo bash. Se debe ir hasta la ultima linea de código y debajo de esta escribir 
 
 `alias magic_design="magic -rcfile /home/oem/Desktop/mag/magicrc"`
 
@@ -116,17 +118,18 @@ Sin mebargo una vez mas hace falta añadirle las librerias de skywater. Para ell
 
 Despues copiamos este arxchivo en el archivo oculto .xschem
 
-En este punto al ejecutar `xschem` ya se puede abrir.
+En este punto al ejecutar `xschem` ya se puede abrir como se muestra a continuación 
 
 ### Ngspice
-In the command box, go to “X” directory and set the following commands:
-# Create a folder named ngspice
+Nueva,nete en la consola nos ubicamos en la caerpeta VLSI y se ejecutan los siguientes comandos:
+
+Primero se crea una carpeta llamada ngspice
 
 `mkdir ngspice`
 
 `cd ngspice`
 
-Despues se instalan las dependencias 
+Después se instalan las dependencias 
 
 `sudo apt-get install libxaw7-dev libreadline-dev -y`
 
@@ -136,11 +139,11 @@ Se descarga el archivo tar y se extraen los archivos
 
 `tar -zxvf ngspice-36.tar.gz`
 
-Ahora se va a la carpeta descragada
+Ahora se va a la carpeta descargada
 
 `cd ngspice-36`
 
-Type in the command box the next three lines
+Y se ejecutan estan 3 lineas
 
 `./configure --with-x --enable-xspice --enable-cider --with-readline=yes --enable-openmp --disable-debug CFLAGS="-m64 -O2" LDFLAGS="-m64 -s"`
 
@@ -148,10 +151,10 @@ Type in the command box the next three lines
 
 `sudo make install`
 
-
+Ahora al escribir "ngspice" es posible abrir el programa como se muestra a continuación
 
 ### Netgen
-En la consola se debe ir a la carepta "VLSI" y ejecutar los siguientes comandos:
+En la consola se debe ir a la carpeta "VLSI" y ejecutar los siguientes comandos:
 
 `git clone https://github.com/RTimothyEdwards/netgen`
 
