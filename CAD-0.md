@@ -57,9 +57,13 @@ Después se construyen los archivos del software en el makefile y se copia el pr
 
 `sudo make`
 
+
 `sudo make install`
 
-En este momento es posible escribir "magic" en consola y se abrirá inmediatamente el programa. Sin embargo hace falta añadirle las librerías de skywater130 instaladas en el paso anterior. Para ello, en la consola se sitúa nuevamente dentro de la carpeta VLSI y se crea un nuevo directorio con el nombre "cad". 
+En este momento es posible escribir "magic" en consola y se abrirá inmediatamente el programa.
+![magic](https://user-images.githubusercontent.com/53229114/219759132-4c9a2ba7-e13e-494e-afec-1bafb45ac44f.png)
+
+ Sin embargo hace falta añadirle las librerías de skywater130 instaladas en el paso anterior. Para ello, en la consola se sitúa nuevamente dentro de la carpeta VLSI y se crea un nuevo directorio con el nombre "cad". 
 Se recomienda ejecutar el comando `pwd` y guardar la dirección de esta carpeta ya que será útil para los siguientes pasos. (en mi caso la ubicacion es /home/oem/Desktop/VLSI/cad)
 
 Nuevamente situados en la carpeta VLSI se ejecutan los siguiente comandos
