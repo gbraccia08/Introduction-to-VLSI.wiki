@@ -116,12 +116,15 @@ Dentro de la carpeta VLSI se ejecutan las siguientes líneas
 Sin mebargo una vez mas hace falta añadirle las librerias de skywater. Para ello primero se debe ubicar el archivo "xschemre" que por defecto esta en el siguiente path
 /usr/local/share/pdk/sky130A/libs.tech/xschem
 
-Despues copiamos este arxchivo en el archivo oculto .xschem
+Después copiamos este archivo en el archivo oculto .xschem
 
 En este punto al ejecutar `xschem` ya se puede abrir como se muestra a continuación 
 
 ### Ngspice
-Nueva,nete en la consola nos ubicamos en la caerpeta VLSI y se ejecutan los siguientes comandos:
+Ngspice es un simulador de código abierto para circuitos eléctricos y electrónicos. Los circuitos que permite simular pueden estar compuestos de JFET, transistores bipolares y MOS, elementos pasivos como R, L o C, diodos, líneas de transmisión y otros dispositivos, todos ellos interconectados en una lista de red. Además permite simular circuitos digitales, con compuertas simples a circuitos complejos.
+Ngspice cuenta con una amplia librería de modelos de elementos activos, pasivos, analógicos y digitales. Permite al usuario añadir sus circuitos como un netlist, y después de la simulación se obtienen gráficos de corrientes, tensiones y otras magnitudes eléctricas, que se pueden guardar en un archivo de datos. [3]
+
+Para su instalación nuevamente en la consola nos ubicamos en la carpeta VLSI y se ejecutan los siguientes comandos:
 
 Primero se crea una carpeta llamada ngspice
 
@@ -171,3 +174,4 @@ Finalmente se escribe en consola "netgen" y se comprueba que el programa abre y 
 ## Bibliografía 
 [1] https://github.com/google/skywater-pdk
 [2] https://www.linuxlinks.com/magic/
+[3] https://ngspice.sourceforge.io
